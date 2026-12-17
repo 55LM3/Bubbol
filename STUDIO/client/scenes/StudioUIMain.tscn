@@ -4,10 +4,11 @@
 [ext_resource type="Script" uid="uid://d1p1qcu05p4ai" path="res://STUDIO/client/scripts/studio_ui_main.gd" id="1_87y4i"]
 [ext_resource type="Texture2D" uid="uid://drw2qa07c148a" path="res://textures/studio/StudioMove.png" id="1_e7o53"]
 [ext_resource type="Script" uid="uid://douaml246xmad" path="res://STUDIO/client/scripts/info.gd" id="3_ac760"]
-[ext_resource type="FontFile" uid="uid://coht1yh8lq70" path="res://assets/fonts/ComicRelief-Regular.ttf" id="4_fuvx2"]
 [ext_resource type="Texture2D" uid="uid://c5dtfh7wuhu8u" path="res://textures/studio/Part.png" id="5_ucyy5"]
+[ext_resource type="Texture2D" uid="uid://buxxguruy0dln" path="res://textures/studio/Paintbrush.png" id="6_fax42"]
 [ext_resource type="Texture2D" uid="uid://b6kytosc51bst" path="res://textures/studio/BiggerScript.png" id="6_sc1n2"]
 [ext_resource type="Script" uid="uid://bdgjm11by883e" path="res://STUDIO/client/scripts/Scripteditor.gd" id="7_vmbue"]
+[ext_resource type="StyleBox" uid="uid://66ilykc03hpt" path="res://textures/materials/panelStylebox.tres" id="8_fax42"]
 [ext_resource type="Shader" uid="uid://dfpryor3tkjc" path="res://scripts/client/shader/scroller.gdshader" id="9_invei"]
 [ext_resource type="Texture2D" uid="uid://bf3qcijbrso7q" path="res://textures/world/object/BubbolDefaultTexture.png" id="10_7bwwu"]
 
@@ -22,12 +23,6 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_invei"]
-bg_color = Color(0.0768358, 0.07683582, 0.076835774, 1)
-border_width_left = 4
-border_width_right = 2
-border_color = Color(0, 0, 0, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_48pdp"]
 bg_color = Color(0.11764706, 0.11764706, 0.11764706, 1)
 
@@ -36,6 +31,10 @@ bg_color = Color(0.15847227, 0.15847233, 0.15847221, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1clh3"]
 bg_color = Color(0.09620472, 0.09620475, 0.09620469, 1)
+border_width_left = 4
+border_width_right = 4
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_87y4i"]
 bg_color = Color(0.07058824, 0.07058824, 0.07058824, 1)
@@ -103,13 +102,10 @@ script = ExtResource("1_87y4i")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=605009849]
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
+anchors_preset = 10
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -96.0
+offset_bottom = 96.0
 grow_horizontal = 2
-grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_7bwwu")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=2141944108]
@@ -175,17 +171,32 @@ vertical_icon_alignment = 0
 expand_icon = true
 script = ExtResource("3_ac760")
 
-[node name="hideui" type="Button" parent="PanelContainer/HBoxContainer" unique_id=622019719]
+[node name="Save" type="Button" parent="PanelContainer/HBoxContainer" unique_id=460655433]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
-focus_mode = 0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 7
 theme_override_fonts/font = ExtResource("1_2w7sy")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
-text = "Hide Tutorial UI"
+text = "Save"
+icon = ExtResource("6_sc1n2")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Load" type="Button" parent="PanelContainer/HBoxContainer" unique_id=2060447073]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "Load"
+icon = ExtResource("6_sc1n2")
 icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
@@ -205,15 +216,21 @@ icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
 
-[node name="vbox" type="VBoxContainer" parent="PanelContainer/HBoxContainer/spawn" unique_id=815389183]
+[node name="scroll" type="ScrollContainer" parent="PanelContainer/HBoxContainer/spawn" unique_id=1176266358]
 visible = false
-layout_mode = 1
-offset_top = -643.0
-offset_right = 142.5
-offset_bottom = -2.0
+layout_mode = 0
+offset_left = -3.5
+offset_top = 96.0
+offset_right = 146.5
+offset_bottom = 496.0
+
+[node name="vbox" type="VBoxContainer" parent="PanelContainer/HBoxContainer/spawn/scroll" unique_id=815389183]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
 alignment = 2
 
-[node name="cylinder" type="Button" parent="PanelContainer/HBoxContainer/spawn/vbox" unique_id=428689651]
+[node name="part" type="Button" parent="PanelContainer/HBoxContainer/spawn/scroll/vbox" unique_id=554700455]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -221,55 +238,13 @@ theme_override_constants/outline_size = 7
 theme_override_fonts/font = ExtResource("1_2w7sy")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
-text = "Cylinder"
+text = "Part"
 icon = ExtResource("5_ucyy5")
 icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
 
-[node name="text3d" type="Button" parent="PanelContainer/HBoxContainer/spawn/vbox" unique_id=392613173]
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 7
-theme_override_fonts/font = ExtResource("1_2w7sy")
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
-text = "Text3D"
-icon = ExtResource("5_ucyy5")
-icon_alignment = 1
-vertical_icon_alignment = 0
-expand_icon = true
-
-[node name="billboard" type="Button" parent="PanelContainer/HBoxContainer/spawn/vbox" unique_id=1893559946]
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 7
-theme_override_fonts/font = ExtResource("1_2w7sy")
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
-text = "Billboard"
-icon = ExtResource("5_ucyy5")
-icon_alignment = 1
-vertical_icon_alignment = 0
-expand_icon = true
-
-[node name="NPC" type="Button" parent="PanelContainer/HBoxContainer/spawn/vbox" unique_id=96547983]
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 7
-theme_override_fonts/font = ExtResource("1_2w7sy")
-theme_override_font_sizes/font_size = 32
-theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
-text = "NPC"
-icon = ExtResource("5_ucyy5")
-icon_alignment = 1
-vertical_icon_alignment = 0
-expand_icon = true
-
-[node name="sphere" type="Button" parent="PanelContainer/HBoxContainer/spawn/vbox" unique_id=432287381]
+[node name="sphere" type="Button" parent="PanelContainer/HBoxContainer/spawn/scroll/vbox" unique_id=432287381]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -283,7 +258,7 @@ icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
 
-[node name="part" type="Button" parent="PanelContainer/HBoxContainer/spawn/vbox" unique_id=554700455]
+[node name="NPC" type="Button" parent="PanelContainer/HBoxContainer/spawn/scroll/vbox" unique_id=96547983]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -291,8 +266,329 @@ theme_override_constants/outline_size = 7
 theme_override_fonts/font = ExtResource("1_2w7sy")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
-text = "Part"
+text = "NPC"
 icon = ExtResource("5_ucyy5")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="billboard" type="Button" parent="PanelContainer/HBoxContainer/spawn/scroll/vbox" unique_id=1893559946]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "Billboard"
+icon = ExtResource("5_ucyy5")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="text3d" type="Button" parent="PanelContainer/HBoxContainer/spawn/scroll/vbox" unique_id=392613173]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "Text3D"
+icon = ExtResource("5_ucyy5")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="cylinder" type="Button" parent="PanelContainer/HBoxContainer/spawn/scroll/vbox" unique_id=428689651]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "Cylinder"
+icon = ExtResource("5_ucyy5")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="colors" type="Button" parent="PanelContainer/HBoxContainer" unique_id=1430779515]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "Paint..."
+icon = ExtResource("6_fax42")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="scroll" type="ScrollContainer" parent="PanelContainer/HBoxContainer/colors" unique_id=1329495102]
+visible = false
+layout_mode = 0
+offset_left = -7.5
+offset_top = 97.0
+offset_right = 136.5
+offset_bottom = 492.0
+
+[node name="vbox" type="VBoxContainer" parent="PanelContainer/HBoxContainer/colors/scroll" unique_id=323222650]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 2
+
+[node name="white" type="Button" parent="PanelContainer/HBoxContainer/colors/scroll/vbox" unique_id=2097386975]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "WHITE"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="gray" type="Button" parent="PanelContainer/HBoxContainer/colors/scroll/vbox" unique_id=154108828]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "GRAY"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="black" type="Button" parent="PanelContainer/HBoxContainer/colors/scroll/vbox" unique_id=1104684900]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "BLACK"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="red" type="Button" parent="PanelContainer/HBoxContainer/colors/scroll/vbox" unique_id=471023135]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "RED"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="rose" type="Button" parent="PanelContainer/HBoxContainer/colors/scroll/vbox" unique_id=1651601192]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "ROSE"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="oak" type="Button" parent="PanelContainer/HBoxContainer/colors/scroll/vbox" unique_id=2121772227]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "OAK"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="orange" type="Button" parent="PanelContainer/HBoxContainer/colors/scroll/vbox" unique_id=1809274614]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "ORANGE"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="yellow" type="Button" parent="PanelContainer/HBoxContainer/colors/scroll/vbox" unique_id=29344398]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "YELLOW"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="blue" type="Button" parent="PanelContainer/HBoxContainer/colors/scroll/vbox" unique_id=1276763521]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "BLUE"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="cyan" type="Button" parent="PanelContainer/HBoxContainer/colors/scroll/vbox" unique_id=452853262]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "CYAN"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="green" type="Button" parent="PanelContainer/HBoxContainer/colors/scroll/vbox" unique_id=1704031781]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "GREEN"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="grass" type="Button" parent="PanelContainer/HBoxContainer/colors/scroll/vbox" unique_id=756768258]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "GRASS"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="sky" type="Button" parent="PanelContainer/HBoxContainer" unique_id=731703692]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "Sky..."
+icon = ExtResource("6_fax42")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="scroll" type="ScrollContainer" parent="PanelContainer/HBoxContainer/sky" unique_id=1284749641]
+visible = false
+layout_mode = 0
+offset_left = -12.5
+offset_top = 95.0
+offset_right = 114.5
+offset_bottom = 494.0
+
+[node name="vbox" type="VBoxContainer" parent="PanelContainer/HBoxContainer/sky/scroll" unique_id=1899319339]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 2
+
+[node name="day" type="Button" parent="PanelContainer/HBoxContainer/sky/scroll/vbox" unique_id=492091192]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "Day"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="evening" type="Button" parent="PanelContainer/HBoxContainer/sky/scroll/vbox" unique_id=1632196592]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "Evening"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="night" type="Button" parent="PanelContainer/HBoxContainer/sky/scroll/vbox" unique_id=1085004716]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "Night"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="storm" type="Button" parent="PanelContainer/HBoxContainer/sky/scroll/vbox" unique_id=1362147416]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "Stormy"
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="cloudy" type="Button" parent="PanelContainer/HBoxContainer/sky/scroll/vbox" unique_id=530493059]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_ac760")
+text = "Cloudy"
 icon_alignment = 1
 vertical_icon_alignment = 0
 expand_icon = true
@@ -334,11 +630,11 @@ anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -148.0
-offset_top = 87.0
-offset_bottom = -92.0
+offset_top = 96.0
+offset_bottom = 2.0
 grow_horizontal = 0
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_invei")
+theme_override_styles/panel = ExtResource("8_fax42")
 
 [node name="scroll" type="ScrollContainer" parent="tree" unique_id=1421315022]
 layout_mode = 2
@@ -356,32 +652,19 @@ text = "Part"
 icon = ExtResource("5_ucyy5")
 alignment = 0
 
-[node name="Label" type="Label" parent="." unique_id=364187385]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -175.08499
-offset_right = 603.0
-offset_bottom = -100.08472
-grow_vertical = 0
-theme_override_constants/outline_size = 6
-theme_override_constants/shadow_outline_size = 0
-theme_override_fonts/font = ExtResource("4_fuvx2")
-theme_override_font_sizes/font_size = 18
-text = "E to move up, Q to move down. P to spawn a part, O to spawn a sphere, K to spawn a BillboardText, Z to scale Z, X to scale X, C to unscale X, V to unscale Z, Y to scale Y, H to unscale Y. WASD to move. Del or backspace to delete a part. Keyboard keys from 1 - 10 change part color. R to rotate a part. CTRL + S to save, CTRL + L to load. B To playtest."
-autowrap_mode = 3
-
 [node name="PartOptions" type="PanelContainer" parent="." unique_id=784506154]
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 90.0
-grow_horizontal = 2
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_top = 95.0
+offset_right = 244.0
+offset_bottom = 3.0
+grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_1clh3")
 
-[node name="container" type="HBoxContainer" parent="PartOptions" unique_id=728601945]
+[node name="container" type="VBoxContainer" parent="PartOptions" unique_id=679178711]
 layout_mode = 2
+size_flags_vertical = 8
 
 [node name="POS" type="LineEdit" parent="PartOptions/container" unique_id=1233518854]
 layout_mode = 2
@@ -434,6 +717,15 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_ucyy5")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_vmbue")
 button_pressed = true
 text = "Part CanCollide"
+
+[node name="Label" type="Label" parent="PartOptions" unique_id=1343494305]
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("1_2w7sy")
+theme_override_font_sizes/font_size = 32
+text = "Properties"
+horizontal_alignment = 1
 
 [node name="Editor" type="CodeEdit" parent="." unique_id=74880571]
 visible = false
@@ -510,5 +802,24 @@ mouse_filter = 2
 texture = ExtResource("10_7bwwu")
 stretch_mode = 1
 
-[connection signal="pressed" from="PanelContainer/HBoxContainer/hideui" to="." method="_on_hideui_pressed"]
+[node name="not ready yet" type="Tree" parent="." unique_id=999914956]
+visible = false
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -161.0
+offset_top = 95.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("8_fax42")
+
 [connection signal="pressed" from="PanelContainer/HBoxContainer/spawn" to="." method="_on_spawn_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/colors" to="." method="_on_colors_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/sky" to="." method="_on_sky_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/sky/scroll/vbox/day" to="." method="_on_day_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/sky/scroll/vbox/evening" to="." method="_on_evening_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/sky/scroll/vbox/night" to="." method="_on_night_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/sky/scroll/vbox/storm" to="." method="_on_storm_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/sky/scroll/vbox/cloudy" to="." method="_on_cloudy_pressed"]

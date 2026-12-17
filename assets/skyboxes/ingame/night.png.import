@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ckder3pq5yfv"
-path="res://.godot/imported/RobloxStuds.png-73275671eb590e7ac1fbf54de6bdafd4.ctex"
+uid="uid://dfrw2yk6axc24"
+path="res://.godot/imported/night.png-3b51b08ebc5d091f79ebdf0b05203663.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://textures/materials/RobloxStuds.png"
-dest_files=["res://.godot/imported/RobloxStuds.png-73275671eb590e7ac1fbf54de6bdafd4.ctex"]
+source_file="res://assets/skyboxes/ingame/night.png"
+dest_files=["res://.godot/imported/night.png-3b51b08ebc5d091f79ebdf0b05203663.ctex"]
 
 [params]
 

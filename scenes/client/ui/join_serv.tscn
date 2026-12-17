@@ -75,6 +75,18 @@ grow_vertical = 2
 texture = ExtResource("2_p0it3")
 stretch_mode = 1
 
+[node name="HalloweenBG" type="TextureRect" parent="." unique_id=518452862]
+modulate = Color(1, 0, 0, 1)
+material = SubResource("ShaderMaterial_bkpr4")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_p0it3")
+stretch_mode = 1
+
 [node name="field" type="VBoxContainer" parent="." unique_id=126817075]
 layout_mode = 1
 anchors_preset = 14
@@ -124,5 +136,14 @@ theme_override_styles/normal = ExtResource("7_cw5s8")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_cw5s8")
 theme_override_styles/hover = SubResource("StyleBoxFlat_nju25")
 text = "PLAY OFFLINE!"
+
+[node name="OR2" type="Label" parent="field" unique_id=1023150927]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 24
+theme_override_fonts/font = SubResource("FontVariation_cw5s8")
+theme_override_font_sizes/font_size = 64
+text = "MERRY CHRISTMAS!"
 
 [connection signal="pressed" from="field/Offline" to="." method="_on_offline_pressed"]

@@ -5,6 +5,7 @@ extends Camera3D
 #ykw im adding the gizmos
 #maybe later actually lmao
 #ok its ACTUALLY TIME to add these gizmos.... later...
+#I ADDED THEM!! THE GIZMOS!
 
 @export var sensitivity := 0.0025
 @export var height := 2.0
@@ -50,12 +51,12 @@ const default_tex = preload("res://textures/world/object/BubbolDefaultTexture.pn
 @onready var cancollideUI = $StudioUiMain/PartOptions/container/CanCollide
 @onready var baseobj = $StudioUiMain/tree/scroll/container/object
 @onready var treeContainer = $StudioUiMain/tree/scroll/container
-@onready var spawnPartUI = $StudioUiMain/PanelContainer/HBoxContainer/spawn/vbox/part
-@onready var spawnSphereUI = $StudioUiMain/PanelContainer/HBoxContainer/spawn/vbox/sphere
-@onready var spawnNPCUI = $StudioUiMain/PanelContainer/HBoxContainer/spawn/vbox/NPC
-@onready var spawnBillboardUI = $StudioUiMain/PanelContainer/HBoxContainer/spawn/vbox/billboard
-@onready var spawnCylinderUI = $StudioUiMain/PanelContainer/HBoxContainer/spawn/vbox/cylinder
-@onready var spawnTextUI = $StudioUiMain/PanelContainer/HBoxContainer/spawn/vbox/text3d
+@onready var spawnPartUI = $StudioUiMain/PanelContainer/HBoxContainer/spawn/scroll/vbox/part
+@onready var spawnSphereUI = $StudioUiMain/PanelContainer/HBoxContainer/spawn/scroll/vbox/sphere
+@onready var spawnNPCUI = $StudioUiMain/PanelContainer/HBoxContainer/spawn/scroll/vbox/NPC
+@onready var spawnBillboardUI = $StudioUiMain/PanelContainer/HBoxContainer/spawn/scroll/vbox/billboard
+@onready var spawnCylinderUI = $StudioUiMain/PanelContainer/HBoxContainer/spawn/scroll/vbox/cylinder
+@onready var spawnTextUI = $StudioUiMain/PanelContainer/HBoxContainer/spawn/scroll/vbox/text3d
 @onready var spawnScriptUI = $StudioUiMain/PanelContainer/HBoxContainer/Script
 @onready var enterScriptUI = $StudioUiMain/PanelContainer/HBoxContainer/EnterScrpt
 @onready var codeUI = $StudioUiMain/Editor
@@ -67,6 +68,9 @@ const default_tex = preload("res://textures/world/object/BubbolDefaultTexture.pn
 @onready var MOVE = $StudioUiMain/PanelContainer/HBoxContainer/Move
 @onready var ROT = $StudioUiMain/PanelContainer/HBoxContainer/Rotate
 @onready var SCALE = $StudioUiMain/PanelContainer/HBoxContainer/Size
+
+@onready var saveBtn = $StudioUiMain/PanelContainer/HBoxContainer/Save
+@onready var loadBtn = $StudioUiMain/PanelContainer/HBoxContainer/Load
 
 @export var part_scene: PackedScene
 @export var sphere_scene: PackedScene
@@ -328,6 +332,26 @@ func snap(v: Vector3, step: float) -> Vector3:
 	if step <= 0.0:
 		return v
 	return Vector3(snappedf(v.x, step), snappedf(v.y, step), snappedf(v.z, step))
+	
+	
+	
+
+func set_part_color(col: Color):
+	if selected_object != null:
+		var box: CSGShape3D = selected_object.get_node("PartMain")
+
+		var mat = StandardMaterial3D.new()
+
+		mat.albedo_texture = default_tex
+		mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+
+		mat.albedo_color = col
+				
+		mat.uv1_triplanar = true
+		mat.uv1_world_triplanar = true
+		mat.uv1_scale = Vector3(uv1_scale, uv1_scale, uv1_scale)
+
+		box.material_override = mat
 
 
 func spawn_part(pos: Vector3, size: Vector3, color: Color, rot: Vector3, isvisible: bool, cancollide: bool):
@@ -527,7 +551,8 @@ func save_level(path: String, level_name: String, creator: String, description: 
 		"version": 4,
 		"parts": [],
 		"spawner": [spawner.position.x, spawner.position.y, spawner.position.z],
-		"scripts": scripts
+		"scripts": scripts,
+		"sky": Global.currSky
 	}
 
 	for object in get_tree().get_nodes_in_group("prt"):
@@ -745,6 +770,8 @@ func load_level(path: String):
 
 	print("Loaded level: ", level_data.get("name", "Unknown"))
 	var spawnerpointer = level_data.get("spawner", null)
+	var theSky = level_data.get("sky", "evening") #evening is like the CLASSIC OG sky
+	Global.currSky = theSky
 	if spawnerpointer is Array and spawnerpointer.size() == 3:
 		spawner.position = Vector3(spawnerpointer[0], spawnerpointer[1], spawnerpointer[2]) #please worrk please worrkkk pleawseeseeee
 	elif spawnerpointer is String:
@@ -877,11 +904,25 @@ func _ready():
 	spawnScriptUI.pressed.connect(new_script)
 	deleteScriptUI.pressed.connect(delete_current_script)
 	loadLevelUI.pressed.connect(load_pressed)
+	loadBtn.pressed.connect(load_pressed)
+	saveBtn.pressed.connect(save_pressed)
 	newLevelUI.pressed.connect(new_pressed)
 	starterLevelUI.pressed.connect(starter_pressed)
 	MOVE.pressed.connect(move_pressed)
 	ROT.pressed.connect(rot_pressed)
 	SCALE.pressed.connect(scale_pressed)
+	$StudioUiMain/PanelContainer/HBoxContainer/colors/scroll/vbox/white.pressed.connect(white_pressed)
+	$StudioUiMain/PanelContainer/HBoxContainer/colors/scroll/vbox/black.pressed.connect(black_pressed)
+	$StudioUiMain/PanelContainer/HBoxContainer/colors/scroll/vbox/red.pressed.connect(red_pressed)
+	$StudioUiMain/PanelContainer/HBoxContainer/colors/scroll/vbox/blue.pressed.connect(blue_pressed)
+	$StudioUiMain/PanelContainer/HBoxContainer/colors/scroll/vbox/green.pressed.connect(green_pressed)
+	$StudioUiMain/PanelContainer/HBoxContainer/colors/scroll/vbox/rose.pressed.connect(rose_pressed)
+	$StudioUiMain/PanelContainer/HBoxContainer/colors/scroll/vbox/orange.pressed.connect(orange_pressed)
+	$StudioUiMain/PanelContainer/HBoxContainer/colors/scroll/vbox/cyan.pressed.connect(cyan_pressed)
+	$StudioUiMain/PanelContainer/HBoxContainer/colors/scroll/vbox/gray.pressed.connect(gray_pressed)
+	$StudioUiMain/PanelContainer/HBoxContainer/colors/scroll/vbox/oak.pressed.connect(oak_pressed)
+	$StudioUiMain/PanelContainer/HBoxContainer/colors/scroll/vbox/yellow.pressed.connect(yellow_pressed)
+	$StudioUiMain/PanelContainer/HBoxContainer/colors/scroll/vbox/grass.pressed.connect(grass_pressed)
 	
 	if not player.is_multiplayer_authority():
 		current = false
@@ -1141,6 +1182,15 @@ func _process(delta):
 			if selected_object != null:
 				var clone = selected_object.duplicate()
 				get_tree().current_scene.add_child(clone)
+				part_count += 1
+				clone.name = "Part" + str(part_count)
+	
+				var newprt = baseobj.duplicate()
+				newprt.text = clone.name
+				newprt.name = clone.name
+				
+				treeContainer.add_child(newprt)
+				
 		if Input.is_key_pressed(KEY_F):
 			if selected_object != null:
 				position = selected_object.position
@@ -1155,135 +1205,14 @@ func _process(delta):
 				
 				
 		if Input.is_key_pressed(KEY_1):
-			if selected_object != null:
-				var box: CSGShape3D = selected_object.get_node("PartMain")
-
-				var mat = StandardMaterial3D.new()
-
-				mat.albedo_texture = default_tex
-				mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-
-				mat.albedo_color = Color.WHITE
-				
-				mat.uv1_triplanar = true
-				mat.uv1_world_triplanar = true
-				mat.uv1_scale = Vector3(uv1_scale, uv1_scale, uv1_scale)
-
-				box.material_override = mat
+			gizmo_mode = 0
+			
 		if Input.is_key_pressed(KEY_2):
-			if selected_object != null:
-				var box: CSGShape3D = selected_object.get_node("PartMain")
-
-				var mat = StandardMaterial3D.new()
-
-				mat.albedo_texture = default_tex
-				mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-
-				mat.albedo_color = Color.BLACK
-				
-				mat.uv1_triplanar = true
-				mat.uv1_world_triplanar = true
-				mat.uv1_scale = Vector3(uv1_scale, uv1_scale, uv1_scale)
-
-				box.material_override = mat
+			gizmo_mode = 1
+			
+			
 		if Input.is_key_pressed(KEY_3):
-			if selected_object != null:
-				var box: CSGShape3D = selected_object.get_node("PartMain")
-
-				var mat = StandardMaterial3D.new()
-
-				mat.albedo_texture = default_tex
-				mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-
-				mat.albedo_color = Color(0.584, 1.0, 0.416, 1.0)
-				
-				mat.uv1_triplanar = true
-				mat.uv1_world_triplanar = true
-				mat.uv1_scale = Vector3(uv1_scale, uv1_scale, uv1_scale)
-
-				box.material_override = mat
-		if Input.is_key_pressed(KEY_4):
-			if selected_object != null:
-				var box: CSGShape3D = selected_object.get_node("PartMain")
-
-				var mat = StandardMaterial3D.new()
-
-				mat.albedo_texture = default_tex
-				mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-
-				mat.albedo_color = Color(0.0, 0.0, 1.0, 1.0)
-				
-				mat.uv1_triplanar = true
-				mat.uv1_world_triplanar = true
-				mat.uv1_scale = Vector3(uv1_scale, uv1_scale, uv1_scale)
-
-				box.material_override = mat
-		if Input.is_key_pressed(KEY_5):
-			if selected_object != null:
-				var box: CSGShape3D = selected_object.get_node("PartMain")
-
-				var mat = StandardMaterial3D.new()
-
-				mat.albedo_texture = default_tex
-				mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-
-				mat.albedo_color = Color(1.0, 0.678, 0.384, 1.0)
-
-				mat.uv1_triplanar = true
-				mat.uv1_world_triplanar = true
-				mat.uv1_scale = Vector3(uv1_scale, uv1_scale, uv1_scale)
-
-				box.material_override = mat
-		if Input.is_key_pressed(KEY_6):
-			if selected_object != null:
-				var box: CSGShape3D = selected_object.get_node("PartMain")
-
-				var mat = StandardMaterial3D.new()
-
-				mat.albedo_texture = default_tex
-				mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-
-				mat.albedo_color = Color(1.0, 0.0, 0.384, 1.0)
-				
-				mat.uv1_triplanar = true
-				mat.uv1_world_triplanar = true
-				mat.uv1_scale = Vector3(uv1_scale, uv1_scale, uv1_scale)
-
-				box.material_override = mat
-				
-		if Input.is_key_pressed(KEY_7):
-			if selected_object != null:
-				var box: CSGShape3D = selected_object.get_node("PartMain")
-
-				var mat = StandardMaterial3D.new()
-
-				mat.albedo_texture = default_tex
-				mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-
-				mat.albedo_color = Color(1.0, 0.933, 0.0, 1.0)
-				
-				mat.uv1_triplanar = true
-				mat.uv1_world_triplanar = true
-				mat.uv1_scale = Vector3(uv1_scale, uv1_scale, uv1_scale)
-
-				box.material_override = mat
-				
-		if Input.is_key_pressed(KEY_8):
-			if selected_object != null:
-				var box: CSGShape3D = selected_object.get_node("PartMain")
-
-				var mat = StandardMaterial3D.new()
-
-				mat.albedo_texture = default_tex
-				mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-
-				mat.albedo_color = Color(0.446, 0.466, 0.521, 1.0)
-				
-				mat.uv1_triplanar = true
-				mat.uv1_world_triplanar = true
-				mat.uv1_scale = Vector3(uv1_scale, uv1_scale, uv1_scale)
-
-				box.material_override = mat
+			gizmo_mode = 2
 				
 
 		if Input.is_action_just_pressed("part") and not is_coding:
@@ -1652,6 +1581,47 @@ func _clear_scripts():
 	
 	
 	
+func white_pressed() -> void:
+	set_part_color(Color.WHITE)
+	
+func black_pressed() -> void:
+	set_part_color(Color.BLACK)
+	
+func red_pressed() -> void:
+	set_part_color(Color.RED)
+	
+func blue_pressed() -> void:
+	set_part_color(Color.BLUE)
+	
+func rose_pressed() -> void:
+	set_part_color(Color(1.0, 0.0, 0.384, 1.0))
+	
+func green_pressed() -> void:
+	set_part_color(Color.GREEN)
+	
+func orange_pressed() -> void:
+	set_part_color(Color.ORANGE)
+	
+func oak_pressed() -> void:
+	set_part_color(Color(1.0, 0.678, 0.384, 1.0))
+	
+func yellow_pressed() -> void:
+	set_part_color(Color.YELLOW)
+	
+func cyan_pressed() -> void:
+	set_part_color(Color.CYAN)
+	
+func gray_pressed() -> void:
+	set_part_color(Color.GRAY)
+	
+func grass_pressed() -> void:
+	set_part_color(Color(0.584, 1.0, 0.416, 1.0))
+	
+	
+
+func save_pressed() -> void:
+	loadSaveDialog()
+
 
 func push_undo(entry: Dictionary) -> void:
 	if loading:

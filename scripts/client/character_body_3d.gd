@@ -8,7 +8,8 @@ extends CharacterBody3D
 @export var climb_down_speed := 8.0
 @export var climb_reach := 2.0
 @export var ladder_check_height := 4.0
-@export var ray_spacing := 0.5
+@export var ray_spacing := 0.25
+@export var min_rungs := 2
 
 var is_climbing := false
 var climb_normal := Vector3.ZERO
@@ -86,6 +87,9 @@ func die():
 
 func _find_ladder(dir: Vector3) -> Dictionary:
 	var space := get_world_3d().direct_space_state
+	var first_hit := {}
+	var rungs := {}
+
 	var h := 0.2
 	while h <= ladder_check_height:
 		var from := global_position + Vector3(0, h, 0)
@@ -93,8 +97,13 @@ func _find_ladder(dir: Vector3) -> Dictionary:
 		query.exclude = [get_rid()]
 		var hit := space.intersect_ray(query)
 		if hit and abs(hit.normal.y) < 0.3:
-			return hit
+			rungs[hit.collider.get_instance_id()] = true
+			if first_hit.is_empty():
+				first_hit = hit
 		h += ray_spacing
+
+	if rungs.size() >= min_rungs:
+		return first_hit
 	return {}
 
 func _ready():
@@ -129,7 +138,7 @@ func _physics_process(delta):
 	if Input.is_action_just_pressed("shiftlock") and Global.is_builder == false: #confusing ass names i made. why using builder and is builder they sound the same?? idk man... blame it on me from like a 3 days ago
 		shift_lock = !shift_lock
 		
-	if Input.is_action_just_pressed("toggle_builder") and Global.using_builder and not Global.is_coding:
+	if Input.is_action_just_pressed("toggle_builder") and Global.using_builder and not Global.is_coding and not Global.is_typing:
 		position = spawner.position + Vector3(0, 10, 0)
 		Global.is_builder = not Global.is_builder
 		Global.char_cantmove = not Global.char_cantmove
@@ -154,8 +163,15 @@ func _physics_process(delta):
 	if Global.is_builder or Global.char_cantmove:
 		position = Vector3(0, -150, 0)
 		velocity = Vector3.ZERO
-		visible = false
+		is_climbing = false
+		climb_cooldown = 0.3
+		model.visible = false
+		PlrName.visible = false
 		move_and_slide()
+		return
+
+	model.visible = true
+	PlrName.visible = true
 		
 	if isDead:
 		model.rotation.x = lerp_angle(model.rotation.x, deg_to_rad(89.5), 0.2)
